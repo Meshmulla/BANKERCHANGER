@@ -33,7 +33,7 @@ export function FighterCard({
   // API-sourced strings: strip markup and reject non-http(s) URLs before rendering.
   const name = sanitizeText(rawName);
   const photoUrl = sanitizeUrl(rawPhotoUrl);
-  const oddsPercent = (odds / 100).toFixed(1);
+  const oddsPercent = Number.isFinite(odds) ? `${(odds / 100).toFixed(1)}%` : '—';
   const poolFormatted = poolXlm.toLocaleString(undefined, { maximumFractionDigits: 0 });
 
   return (
