@@ -30,6 +30,10 @@ const ClaimWinningsPanel = dynamic(
   () => import('../../../components/market/ClaimWinningsPanel').then((m) => m.ClaimWinningsPanel),
   { ssr: false },
 );
+const OddsHistoryChart = dynamic(
+  () => import('../../../components/market/OddsHistoryChart').then((m) => m.OddsHistoryChart),
+  { ssr: false },
+);
 
 export default function MarketDetailContent({ market_id }: { market_id: string }): JSX.Element {
   const { market, isLoading, error, isNotFound } = useMarket(market_id);
